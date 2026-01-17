@@ -1,25 +1,19 @@
-import java.io.IOException;
-import java.util.Arrays;
-import java.util.Scanner;
-
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+//SmallestTwo.java
+// Finds the smallest two unique integers, assuming integers are between 1 and 10000.
 public class Main {
     public static int smallest = 10001;
     public static int smaller = 10001;
     public static void main(String[] args) {
         try {
-            java.nio.file.Path path = java.nio.file.Path.of(args[0]);
-            java.util.stream.Stream<String> input = java.nio.file.Files.lines(path);
-            java.util.Scanner scanner = new Scanner(path);
+            java.nio.file.Path path = java.nio.file.Path.of(args[0]); // Get file
+            java.util.stream.Stream<String> input = java.nio.file.Files.lines(path); // Get all lines
+            java.util.Scanner scanner = new java.util.Scanner(path);
             int count = Math.toIntExact(input.count());
-//            System.out.println(count);
-            Integer[] inputs = new Integer[count];
+            Integer[] inputs = new Integer[count]; //Create Integer array of num_of_lines size
             count = 0;
             while(scanner.hasNext()){
                 String line = scanner.nextLine();
-//                System.out.println(line);
-                inputs[count] = Integer.parseInt(line);
+                inputs[count] = Integer.parseInt(line); // Get each input
                 count++;
             }
             int x;
@@ -37,8 +31,7 @@ public class Main {
             }
             System.out.println(smallest );
             System.out.println(smaller);
-
-        } catch (IOException e) {
+        } catch (java.io.IOException e) {
             throw new RuntimeException(e);
         }
     }
